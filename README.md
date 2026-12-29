@@ -1,117 +1,179 @@
 <div align="center">
 
-  **[Learn what's new in Redoc 3.x →](https://redocly.com/redoc-ce)**
+  **[What's new in Redoc 3.x](https://redocly.com/redoc-ce) · [Migration guide](https://redocly.com/docs/redoc/config-migration)**
 
-  **[Redoc 3.x migration guide →](https://redocly.com/docs/redoc/config-migration)**
+# Redoc
 
-# Generate beautiful API documentation from OpenAPI, AsyncAPI, GraphQL and gRPC
+### Generate beautiful API reference documentation from OpenAPI, AsyncAPI, GraphQL, and gRPC definitions.
 
-  [![npm](http://img.shields.io/npm/v/redoc.svg)](https://www.npmjs.com/package/redoc) [![License](https://img.shields.io/npm/l/redoc.svg)](https://github.com/Redocly/redoc/blob/main/LICENSE)
+[![npm](https://img.shields.io/npm/v/redoc.svg)](https://www.npmjs.com/package/redoc)
+[![npm downloads](https://img.shields.io/npm/dm/redoc.svg)](https://www.npmjs.com/package/redoc)
+[![License](https://img.shields.io/npm/l/redoc.svg)](./LICENSE)
+[![jsDelivr](https://data.jsdelivr.com/v1/package/npm/redoc/badge)](https://www.jsdelivr.com/package/npm/redoc)
 
-  [![npm](https://img.shields.io/npm/dm/redoc.svg)](https://www.npmjs.com/package/redoc) [![jsDelivr status](https://data.jsdelivr.com/v1/package/npm/redoc/badge)](https://www.jsdelivr.com/package/npm/redoc)
 </div>
 
-## About Redoc
+Redoc is an open-source documentation renderer for API definitions. It turns your API description into a responsive, navigable reference that can be embedded in an existing website or generated as a standalone HTML file.
 
-Redoc is an open source tool for generating documentation from OpenAPI (formerly Swagger), AsyncAPI, GraphQL and gRPC definitions.
+<img alt="Redoc three-panel documentation layout" src="./images/redoc-layouts.gif">
 
-By default Redoc offers a three-panel, responsive layout:
+## Contents
 
-- The left panel contains a search bar and navigation menu.
-- The central panel contains the documentation.
-- The right panel contains request and response examples.
+- [Why Redoc](#why-redoc)
+- [Live demo](#live-demo)
+- [Get started](#get-started)
+  - [Generate a static HTML file](#1-generate-a-static-html-file)
+  - [Embed Redoc in an HTML page](#2-embed-redoc-in-an-html-page)
+  - [Use Redoc with React](#3-use-redoc-with-react)
+- [Features](#features)
+- [Configuration and extensions](#configuration-and-extensions)
+- [Examples](#examples)
+- [Documentation and resources](#documentation-and-resources)
+- [Redoc Community Edition and hosted Redoc](#redoc-community-edition-and-hosted-redoc)
+- [Showcase](#showcase)
+- [Releases](#releases)
+- [Telemetry](#telemetry)
+- [Development](#development)
 
-<img alt="Redoc demo" src="./images/redoc-layouts.gif">
+## Why Redoc
+
+Redoc presents API reference material in a three-panel layout:
+
+- **Navigation:** searchable table of contents and API navigation.
+- **Documentation:** descriptions, schemas, parameters, and operations.
+- **Examples:** request and response payload examples.
+
+The responsive layout keeps navigation and content synchronized as readers explore an API.
 
 ## Live demo
 
-If you want to see how Redoc renders your API definition,
-you can try it out online at https://redocly.github.io/redoc/.
+Try Redoc in the [online demo](https://redocly.github.io/redoc/). It loads the Redocly Cafe API by default. To preview your own definition, enter its URL and select **TRY IT**.
 
-A version of the Redocly Cafe API is displayed by default.
-To test it with your own API definition,
-enter the URL for your definition and select **TRY IT**.
+## Get started
 
-## Redoc features
+Choose the integration that best fits your project. For more deployment options, see the [deployment documentation](https://redocly.com/docs/redoc/v3.x/deployment/intro).
 
-- Responsive three-panel design with menu/scrolling synchronization
-- Support for OpenAPI 3.2, OpenAPI 3.1, OpenAPI 3.0, and Swagger 2.0
-- Support for AsyncAPI 3.x and GraphQL (SDL) — the format is detected from the document
-- Support for gRPC proto2, proto3
-- MCP (Model Context Protocol) server documentation with the [`x-mcp`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-mcp) specification extension
-- Improved built-in search
-- **Copy**, **Open in ChatGPT**, and **Open in Claude** actions on every page to work with the docs in your AI assistant
-- Dark mode and theming with [CSS variables](https://redocly.com/docs/platform/branding/css-variables)
-- Ability to integrate your API introduction into the side menu
-- High-level grouping in side menu with the [`x-tagGroups`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-tag-groups) specification extension
-- [Simple integration with React](https://redocly.com/docs/redoc/v3.x/deployment/react)
-- Code samples support (with the `x-codeSamples` specification extension) <br>
+### 1. Generate a static HTML file
 
-## Usage
-
-Redoc Community Edition is available as an HTML tag, a React component, and via the Redocly CLI (also distributed as a Docker image).
-
-### Generate documentation from the CLI
-
-If you have Node installed, quickly generate documentation using `npx`:
+The quickest way to create a shareable documentation page is with the [Redocly CLI](https://github.com/Redocly/redocly-cli/):
 
 ```bash
 npx @redocly/cli build-docs openapi.yaml
 ```
 
-The tool outputs by default to a file named `redoc-static.html` that you can open in your browser.
+By default, the command writes `redoc-static.html` to the current directory. Open that file in a browser or publish it with your static site.
 
-> [Redocly CLI](https://github.com/Redocly/redocly-cli/) does more than docs; check it out and add linting, bundling, and more to your API workflow.
+Redocly CLI also provides API linting, bundling, and other tools for an API development workflow. See the [CLI documentation](https://redocly.com/docs/cli).
 
-### Add an HTML element to the page
+### 2. Embed Redoc in an HTML page
 
-Create an HTML page, or edit an existing one, and add the following within the body tags:
+Add the custom element and the Redoc standalone bundle to your page:
 
 ```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API reference</title>
+  </head>
+  <body>
     <redoc spec-url="https://example.com/openapi.yaml"></redoc>
-    <script type="module" src="https://cdn.redoc.ly/redoc/v3.x/bundles/redoc.standalone.js"> </script>
+    <script
+      type="module"
+      src="https://cdn.redoc.ly/redoc/v3.x/bundles/redoc.standalone.js"
+    ></script>
+  </body>
+</html>
 ```
 
-Open the HTML file in your browser, and your API documentation is shown on the page.
+Replace `spec-url` with the URL of your API definition. Depending on the definition format and hosting setup, it can point to an OpenAPI document, an AsyncAPI document, a GraphQL schema, or a gRPC proto file.
 
-Add your own `spec-url` to the `<redoc>` tag; this attribute can also be a local file, an AsyncAPI definition, or a GraphQL schema or gRPC proto file. The JavaScript library can also be installed locally using `npm` and served from your own server, see the [HTML deployment documentation](https://redocly.com/docs/redoc/v3.x/deployment/html) for more details.
+For a locally installed bundle, custom configuration, and deployment details, see the [HTML deployment guide](https://redocly.com/docs/redoc/v3.x/deployment/html).
 
-### Use the React component
+### 3. Use Redoc with React
+
+Install Redoc and its peer dependencies in your React application, then render the standalone component:
 
 ```tsx
 import { RedocStandalone } from 'redoc';
 
-<RedocStandalone specUrl="https://example.com/openapi.yaml" />;
+export function ApiReference() {
+  return <RedocStandalone specUrl="https://example.com/openapi.yaml" />;
+}
 ```
 
-### More usage options
+See the [React deployment guide](https://redocly.com/docs/redoc/v3.x/deployment/react) for configuration and integration details.
 
-Check out the [deployment documentation](https://redocly.com/docs/redoc/v3.x/deployment/intro) for more options, and detailed documentation for each.
+## Features
 
-## Redoc vs. hosted Redoc
+- Responsive three-panel layout with synchronized menu and content scrolling.
+- OpenAPI 3.2, 3.1, 3.0, and Swagger 2.0 support.
+- AsyncAPI 3.x and GraphQL SDL support, with format detection.
+- gRPC proto2 and proto3 support.
+- MCP (Model Context Protocol) server documentation through the [`x-mcp` extension](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-mcp).
+- Built-in search.
+- **Copy**, **Open in ChatGPT**, and **Open in Claude** actions on documentation pages.
+- Dark mode and theming through [CSS variables](https://redocly.com/docs/platform/branding/css-variables).
+- API introduction content in the side menu.
+- High-level navigation groups through the [`x-tagGroups` extension](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-tag-groups).
+- React integration.
+- Code samples through the `x-codeSamples` extension.
 
-Redoc is Redocly's community-edition product. Looking for something more?
-We also offer [Redoc](https://redocly.com/redoc)
-with support for specifications like SOAP and additional features including:
+## Configuration and extensions
 
-- Try-it panel (Replay)
-- Automated code samples
-- Mock server
-- Feedback widgets
-- Role-based access control
-- Full customization
-- Lint
+Redoc can be customized to fit your API and documentation site. Browse the [configuration reference](https://redocly.com/docs/redoc/v3.x/config) for the available options.
 
-### Documentation and resources
+Redoc also recognizes OpenAPI specification extensions for additional documentation behavior:
 
-- [Realm + Reunite](https://redocly.com/docs/platform) - we take care of the hosting, which includes everything you need for documentation.
-- [Redoc](https://redocly.com/docs/redoc/v3.x) - detailed documentation for this open source project
-- [Command-line interface to bundle your docs into a web-ready HTML file](https://redocly.com/docs/cli/commands/build-docs/)
-- API linting, bundling, and much more with open source [Redocly CLI](https://redocly.com/docs/cli)
+| Extension | Purpose |
+| --- | --- |
+| [`x-logo`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions) | Specify the API logo. |
+| [`x-traitTag`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-trait-tag) | Mark tags that describe shared traits such as pagination or rate limits. |
+| [`x-codeSamples`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-code-samples) | Add code samples to operations. |
+| [`x-badges`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-badges) | Add badges to operations. |
+| [`x-enumDescriptions`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-enum-descriptions) | Document individual enum values. |
+| [`x-examples`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-examples) | Provide JSON request examples. |
+| [`x-nullable`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-nullable) | Mark a schema parameter as nullable. |
+| [`x-displayName`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-display-name) | Set a human-friendly menu category name. |
+| [`x-tagGroups`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-tag-groups) | Group tags in the side menu. |
+| [`x-mcp`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-mcp) | Document MCP servers, tools, and capabilities. |
+| [`x-servers`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions) | Specify alternative API servers. |
+| [`x-additionalPropertiesName`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-additional-properties-name) | Give additional property keys a descriptive name. |
+| [`x-summary`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions) | Customize the summary text shown for a response. |
+| [`x-explicitMappingOnly`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions) | Show descriptive property names for mapped objects. |
+
+For extension syntax and compatibility details, follow the linked reference pages.
+
+## Examples
+
+The [`examples/` directory](./examples/) contains runnable, copy-ready projects for common integrations, including plain HTML, React, Next.js, Vue, Svelte, Angular, Express, NestJS, FastAPI, ASP.NET Core, Spring Boot, Laravel, Java, Go, Rust, PHP, and Python.
+
+Each example includes its own instructions. The examples are built and smoke-tested against the local Redoc build on pull requests. See the [examples guide](./examples/README.md) for the full matrix, test contract, and instructions for adding an example.
+
+Two integrations are documented rather than copied as standalone projects:
+
+- [Docker](./examples/docker/) — use the official `redocly/redoc` image.
+- [CLI](./examples/cli/) — generate a self-contained HTML file with `redocly build-docs`.
+
+## Documentation and resources
+
+- [Redoc documentation](https://redocly.com/docs/redoc/v3.x) — detailed reference for the Community Edition.
+- [Deployment overview](https://redocly.com/docs/redoc/v3.x/deployment/intro) — choose an integration method.
+- [Configuration reference](https://redocly.com/docs/redoc/v3.x/config) — customize the renderer.
+- [Redocly CLI](https://redocly.com/docs/cli) — lint, bundle, and build API documentation.
+- [Build docs command](https://redocly.com/docs/cli/commands/build-docs/) — generate static HTML.
+- [Realm and Reunite](https://redocly.com/docs/platform) — hosted documentation platform.
+
+## Redoc Community Edition and hosted Redoc
+
+This repository contains **Redoc Community Edition**, the open-source documentation renderer.
+
+Redocly also offers a hosted Redoc product with additional capabilities, including support for specifications such as SOAP, a Try-it panel (Replay), automated code samples, a mock server, feedback widgets, role-based access control, full customization, and linting. Learn more on the [Redocly website](https://redocly.com/redoc).
 
 ## Showcase
 
-A sample of the organizations using Redocly tools in the wild:
+A selection of API documentation sites built with Redocly tools:
 
 - [Rebilly](https://www.rebilly.com/catalog/all)
 - [Docker Engine](https://docs.docker.com/reference/api/engine/version/v1.56/)
@@ -121,65 +183,35 @@ A sample of the organizations using Redocly tools in the wild:
 - [BoxKnight](https://www.docs.boxknight.com/)
 - [Quaderno API](https://developers.quaderno.io/api)
 
-_Pull requests to add your own API page to the list are welcome_
-
-## Configuration
-
-Redoc is highly configurable, see the [configuration documentation](https://redocly.com/docs/redoc/v3.x/config) for details.
-
-### OpenAPI specification extensions
-Redoc uses the following [specification extensions](https://redocly.com/docs/platform/content/api-docs/openapi-extensions):
-
-- [`x-logo`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions) - is used to specify API logo
-- [`x-traitTag`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-trait-tag) - useful for tags that refer to non-navigation properties like Pagination, Rate-Limits, etc
-- [`x-codeSamples`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-code-samples) - specify operation code samples
-- [`x-badges`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-badges) - specify operation badges
-- [`x-enumDescriptions`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-enum-descriptions) - list of the enum values and descriptions to include in the documentation
-- [`x-examples`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-examples) - specify JSON example for requests
-- [`x-nullable`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-nullable) - mark schema param as a nullable
-- [`x-displayName`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-display-name) - specify human-friendly names for the menu categories
-- [`x-tagGroups`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-tag-groups) - group tags by categories in the side menu
-- [`x-mcp`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-mcp) - document MCP (Model Context Protocol) servers, their tools and capabilities
-- [`x-servers`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-servers) - ability to specify different servers for API (backported from OpenAPI 3.0)
-- [`x-additionalPropertiesName`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-additional-properties-name) - ability to supply a descriptive name for the additional property keys
-- [`x-summary`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-summary) - for Response object, use as the response button text, with description rendered under the button
-- [`x-explicitMappingOnly`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions) - in Schemas, display a more descriptive property name in objects with additionalProperties when viewing the property list with an object
-
-## Examples
-
-Runnable, copy-ready projects for common setups live in [`examples/`](examples/): plain HTML,
-React, Next.js, Vue, Svelte, Angular, Express, NestJS, FastAPI, ASP.NET Core, Spring Boot,
-Laravel, and framework-free Java, Go, Rust, PHP and Python. Each one is built and smoke-tested against the local build on every
-pull request; see [`examples/README.md`](examples/README.md) for the contract and how to add one.
-
-Two deliveries have nothing to copy and are documented rather than built:
-[`examples/docker`](examples/docker) for the official `redocly/redoc` image and
-[`examples/cli`](examples/cli) for `redocly build-docs`.
+Pull requests adding other public examples are welcome.
 
 ## Releases
 
-**The README for the `1.x` version is on the [v1.x](https://github.com/Redocly/redoc/tree/v1.x) branch.**
+The README and documentation for older major versions are maintained on their respective branches:
 
-**The README for the `2.x` version is on the [v2.x](https://github.com/Redocly/redoc/tree/v2.x) branch.**
+- [Redoc 1.x](https://github.com/Redocly/redoc/tree/v1.x)
+- [Redoc 2.x](https://github.com/Redocly/redoc/tree/v2.x)
 
-All the 2.x and 3.x releases are deployed to npm and can be used with Redocly-cdn:
+Redoc 2.x and 3.x releases are published to npm and available from the Redocly CDN:
 
-- particular release, for example:
-  - `v2.0.0`: https://cdn.redoc.ly/redoc/v2.0.0/bundles/redoc.standalone.js
-  - `v3.0.0`: https://cdn.redoc.ly/redoc/v3.0.0/bundles/redoc.standalone.js
-- latest `3.x` release: https://cdn.redoc.ly/redoc/v3.x/bundles/redoc.standalone.js
-- `latest` release: https://cdn.redoc.ly/redoc/latest/bundles/redoc.standalone.js
+- **Pinned release:** use a version-specific URL, for example:
+  - Redoc 2.0.0: `https://cdn.redoc.ly/redoc/v2.0.0/bundles/redoc.standalone.js`
+  - Redoc 3.0.0: `https://cdn.redoc.ly/redoc/v3.0.0/bundles/redoc.standalone.js`
+- **Latest 3.x release:** `https://cdn.redoc.ly/redoc/v3.x/bundles/redoc.standalone.js`
+- **Latest release:** `https://cdn.redoc.ly/redoc/latest/bundles/redoc.standalone.js`
 
-Additionally, all the 1.x releases are hosted on our GitHub Pages-based CDN **(deprecated)**:
+The legacy 1.x GitHub Pages CDN is deprecated:
 
-- particular release, for example `v1.2.0`: https://rebilly.github.io/ReDoc/releases/v1.2.0/redoc.min.js
-- `v1.x.x` release: https://rebilly.github.io/ReDoc/releases/v1.x.x/redoc.min.js
-- `latest` release: https://rebilly.github.io/ReDoc/releases/latest/redoc.min.js - points to latest 1.x.x release since 2.x releases are not hosted on this CDN but on unpkg.
+- Pinned release: `https://rebilly.github.io/ReDoc/releases/v1.2.0/redoc.min.js`
+- 1.x release line: `https://rebilly.github.io/ReDoc/releases/v1.x.x/redoc.min.js`
+- Latest 1.x: `https://rebilly.github.io/ReDoc/releases/latest/redoc.min.js`
 
 ## Telemetry
 
-Redoc collects anonymous usage and performance data to help prioritize work. It never sends your API definition content or personal information. Opt out with `disable-telemetry="true"` on the `<redoc>` tag, `disableTelemetry: true` in options. See the [telemetry documentation](https://redocly.com/docs/redoc/v3.x/telemetry) for details.
+Redoc collects anonymous usage and performance data to help prioritize development. It does not send API definition content or personal information.
+
+To opt out, set `disable-telemetry="true"` on the `<redoc>` element or `disableTelemetry: true` in the configuration options. See the [telemetry documentation](https://redocly.com/docs/redoc/v3.x/telemetry) for details.
 
 ## Development
 
-see [CONTRIBUTING.md](.github/CONTRIBUTING.md)
+Contributions are welcome. Before making changes, read the repository's [contribution guidelines](./.github/CONTRIBUTING.md) and use the scripts in `package.json` to run checks and tests.
